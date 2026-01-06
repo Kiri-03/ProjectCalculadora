@@ -9,28 +9,28 @@ pipeline {
         }
         stage('Restore') {
             steps {
-                sh 'dotnet restore ProjectCalculadora.sln'
+                bat 'dotnet restore projectCalculadora.sln'
             }
         }
         stage('Build') {
             steps {
-                sh 'dotnet build ProjectCalculadora.sln --configuration Release'
+                bat 'dotnet build projectCalculadora.sln --configuration Release'
             }
         }
         stage('Test') {
             steps {
-                sh 'dotnet test calculadoraApp.Tests/calculadoraApp.Tests.csproj --configuration Release'
+                bat 'dotnet test calculadoraApp.Tests\\calculadoraApp.Tests.csproj --configuration Release'
             }
         }
         stage('Publish') {
             steps {
-                sh 'dotnet publish calculadoraApp/calculadoraApp.csproj -c Release -o ./publish'
+                bat 'dotnet publish calculadoraApp\\calculadoraApp.csproj -c Release -o publish'
             }
         }
     }
     post {
         success {
-            archiveArtifacts artifacts: '**/publish/**', fingerprint: true
+            archiveArtifacts artifacts: 'publish/**', fingerprint: true
         }
     }
 }
